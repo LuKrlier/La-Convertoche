@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "la-convertoche"
+version = "1.0.0"
+description = "Visualiseur de conversion d'unités métriques - Le tableau de l'école dans ton terminal !"
+readme = "README.md"
+license = "MIT"
+authors = [
+    {name = "LuKrlier (Lurlier Inc)"}
+]
+keywords = ["conversion", "unités", "métriques", "éducation", "terminal", "cli"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Education",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: French",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+clipboard = [
+    "pyperclip>=1.8.0",
+]
+all = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pyperclip>=1.8.0",
+]
+
+[project.scripts]
+convertoche = "main:main"
+
+[project.urls]
+Homepage = "https://github.com/luKrlier/La-Convertoche"
+Repository = "https://github.com/luKrlier/La-Convertoche"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
